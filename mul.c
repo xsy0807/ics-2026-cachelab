@@ -22,8 +22,32 @@ int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N]);
 char mul_submit_desc[] = "Multiply submission";
 void mul_submit(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
-}
+    int kk, i, j, k, l;
+    int sum[8];
+    int a;
+    for (kk = 0; kk < M; kk += 8) {
+        for (i = 0; i < N; i++) {
+            for (j = 0; j < N; j += 8) {
+                for (l = 0; l < 8 && j + l < N; l++) {
+                    if (kk == 0)
+                        sum[l] = 0;
+                    else
+                        sum[l] = C[i][j + l];
+                }
+                for (k = kk; k < kk + 8 && k < M; k++) {
+                    a = A[i][k];
 
+                    for (l = 0; l < 8 && j + l < N; l++) {
+                        sum[l] += a * B[k][j + l];
+                    }
+                }
+                for (l = 0; l < 8 && j + l < N; l++) {
+                    C[i][j + l] = sum[l];
+                }
+            }
+        }
+    }
+}
 /*
  * mul - A simple baseline multiply function, not optimized for the cache.
  */
